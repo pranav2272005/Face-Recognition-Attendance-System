@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block title %}Students - Face Attendance{% endblock %}
+
+{% block content %}
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="mb-0">Students</h2>
+  </div>
+
+  <div class="card shadow-sm">
+    <div class="card-body p-0">
+      <table class="table table-striped mb-0">
+        <thead class="table-light">
+          <tr>
+            <th scope="col">Student ID</th>
+            <th scope="col">Name</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for sid, name in students %}
+          <tr>
+            <td>{{ sid }}</td>
+            <td>{{ name }}</td>
+          </tr>
+          {% else %}
+          <tr>
+            <td colspan="2" class="text-center text-muted py-3">
+              No students found. Use the desktop app to capture new faces.
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+{% endblock %}
+
